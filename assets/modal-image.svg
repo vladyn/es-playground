@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 320" width="100%" height="100%" role="img" aria-label="Stylized landscape with mountains, trees, and glowing sun">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4ede0" />
+      <stop offset="60%" stop-color="#eaf6ef" />
+      <stop offset="100%" stop-color="#f6faf7" />
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fed777" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="mountainBack" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4e8f73" />
+      <stop offset="100%" stop-color="#2d6850" />
+    </linearGradient>
+    <linearGradient id="mountainMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2a7253" />
+      <stop offset="100%" stop-color="#194d36" />
+    </linearGradient>
+    <linearGradient id="mountainFront" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a5c3f" />
+      <stop offset="100%" stop-color="#0e3623" />
+    </linearGradient>
+    <linearGradient id="hillGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#144d34" />
+      <stop offset="100%" stop-color="#0a2a1a" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Sky Background -->
+  <rect width="600" height="320" fill="url(#skyGrad)" rx="12" />
+
+  <!-- Sun -->
+  <circle cx="300" cy="115" r="54" fill="url(#sunGrad)" opacity="0.9" filter="url(#softGlow)" />
+
+  <!-- Clouds -->
+  <path d="M 80 90 Q 95 70 120 75 Q 145 65 170 80 Q 195 80 205 95 Q 215 110 190 115 L 85 115 Q 65 110 80 90 Z" fill="#ffffff" opacity="0.65" />
+  <path d="M 410 100 Q 425 85 445 90 Q 465 80 485 92 Q 505 92 515 105 L 405 105 Q 395 100 410 100 Z" fill="#ffffff" opacity="0.5" />
+
+  <!-- Background Mountain Range -->
+  <polygon points="50,260 160,110 270,260" fill="url(#mountainBack)" opacity="0.7" />
+  <polygon points="160,110 205,175 270,260" fill="#245642" opacity="0.4" />
+  <polygon points="320,260 450,95 570,260" fill="url(#mountainBack)" opacity="0.75" />
+  <polygon points="450,95 500,165 570,260" fill="#245642" opacity="0.4" />
+
+  <!-- Midground Mountain Range -->
+  <polygon points="170,280 300,135 430,280" fill="url(#mountainMid)" />
+  <polygon points="300,135 360,205 430,280" fill="#133d2b" opacity="0.45" />
+
+  <!-- Snow Caps -->
+  <polygon points="300,135 282,158 292,165 300,160 308,168 320,158" fill="#eaf6ef" opacity="0.95" />
+  <polygon points="450,95 434,116 443,122 450,117 458,124 468,116" fill="#eaf6ef" opacity="0.9" />
+
+  <!-- Foreground Mountains -->
+  <polygon points="-20,320 90,190 220,320" fill="url(#mountainFront)" />
+  <polygon points="370,320 490,180 620,320" fill="url(#mountainFront)" />
+
+  <!-- Rolling Hills & Water Reflection -->
+  <path d="M -10 270 Q 150 250 300 275 T 610 265 L 610 320 L -10 320 Z" fill="url(#hillGrad)" opacity="0.9" />
+
+  <!-- Stylized Pine Trees -->
+  <g fill="#071b12">
+    <!-- Left tree cluster -->
+    <polygon points="60,280 50,305 70,305" />
+    <polygon points="60,270 53,290 67,290" />
+    <polygon points="80,285 72,310 88,310" />
+    <polygon points="80,275 74,295 86,295" />
+    <!-- Right tree cluster -->
+    <polygon points="520,280 510,305 530,305" />
+    <polygon points="520,270 513,290 527,290" />
+    <polygon points="540,285 532,310 548,310" />
+  </g>
+
+  <!-- Accent Birds -->
+  <path d="M 220 70 Q 226 64 232 70 Q 238 64 244 70" stroke="#2d6850" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M 245 80 Q 250 75 255 80 Q 260 75 265 80" stroke="#2d6850" stroke-width="1.8" fill="none" stroke-linecap="round" />
+</svg>

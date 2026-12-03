@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Native JSON Modules Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+    <script type="module" src="contact-form.js"></script>
+  </head>
+  <body>
+    <main class="layout">
+      <header>
+        <p class="eyebrow">Browser platform demo</p>
+        <h1>Native JSON modules</h1>
+        <p>Load structured data directly as an ES module, without a bundler or a manual <code>fetch()</code>.</p>
+        <div class="header-actions">
+          <button id="open-modal" type="button">Open Modal Dialog</button>
+          <button id="show-toast" type="button">Show toast</button>
+        </div>
+      </header>
+
+      <aside id="demo-toast" class="toast" popover="manual" aria-label="Notification">
+        <p id="toast-message" role="status" aria-live="polite"></p>
+        <button id="close-toast" type="button" popovertarget="demo-toast" popovertargetaction="hide">Close</button>
+      </aside>
+
+      <section class="panel" aria-labelledby="static-heading">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <h2 id="static-heading">Static import</h2>
+        </div>
+        <pre><code>import catalog from "./data/products.json" with { type: "json" };</code></pre>
+        <p id="store-name" class="store-name"></p>
+        <ul id="products" class="products"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="dynamic-heading">
+        <div class="section-heading">
+          <span class="step">02</span>
+          <h2 id="dynamic-heading">Dynamic import and module cache</h2>
+        </div>
+        <pre><code>const module = await import("./data/products.json", {
+  with: { type: "json" }
+});
+console.log(module.default === catalog); // true</code></pre>
+        <button id="load-again" type="button">Import the JSON again</button>
+        <p id="result" role="status" aria-live="polite">Click the button to compare module values.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="async-heading">
+        <div class="section-heading">
+          <span class="step">03</span>
+          <h2 id="async-heading">Async value</h2>
+        </div>
+        <pre><code>const some = await Promise.resolve("some value");
+document.querySelector("#some-value").textContent = some;</code></pre>
+        <p id="some-value" class="async-value"></p>
+      </section>
+
+      <contact-form>
+        <p slot="intro" class="contact-intro">All fields are required. This demo validates your message but does not send or store it.</p>
+      </contact-form>
+
+      <p class="note">Open DevTools → Network and filter for <code>products.json</code>. Reload, then click the button: the repeated import uses the already loaded module.</p>
+    </main>
+
+    <dialog id="modal-dialog" class="modal" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-title">Lorem Ipsum</h2>
+          <button id="modal-close-icon" type="button" class="modal-close-icon" aria-label="Close dialog">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-image-wrapper">
+            <img src="./assets/modal-image.svg" alt="Sample landscape illustration" class="modal-image" width="600" height="320" />
+          </div>
+          <div class="modal-text">
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="modal-close-btn" type="button" class="modal-btn-secondary">Close</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

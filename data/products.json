@@ -1,0 +1,9 @@
+{
+  "store": "Native JSON Market",
+  "currency": "USD",
+  "products": [
+    { "id": 1, "name": "Canvas notebook", "price": 12, "category": "Desk" },
+    { "id": 2, "name": "Ceramic mug", "price": 18, "category": "Kitchen" },
+    { "id": 3, "name": "Wooden pen", "price": 9, "category": "Desk" }
+  ]
+}
