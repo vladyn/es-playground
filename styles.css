@@ -17,11 +17,25 @@ header { margin-bottom: 36px; }
 
 h1 { margin: 0 0 12px; font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.05; }
 
-header > p:last-child { max-width: 62ch; color: #50665e; line-height: 1.6; }
+header > p:not(.eyebrow) { max-width: 62ch; color: #50665e; line-height: 1.6; }
 
 .header-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
+.page-nav { margin-top: 18px; }
+
+.page-link { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 16px; border: 1px solid #bad9c6; border-radius: 9px; background: #fff; color: #176744; font-weight: 700; text-decoration: none; }
+
+.page-link:hover { background: #e1f3e8; }
+
+.page-link:focus-visible { outline: 3px solid #e59f36; outline-offset: 3px; }
+
 .panel { margin-top: 20px; padding: 26px; background: #fff; border: 1px solid #dce8e0; border-radius: 16px; box-shadow: 0 8px 30px #163a2810; }
+
+.video-figure { margin: 20px 0 0; }
+
+.demo-video { display: block; width: 100%; height: auto; border-radius: 10px; background: #142a23; }
+
+.video-description { margin-top: 12px; color: #50665e; line-height: 1.6; }
 
 .section-heading { display: flex; align-items: center; gap: 12px; }
 

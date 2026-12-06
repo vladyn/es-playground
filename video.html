@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Native Video Player Demo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="layout">
+      <header>
+        <p class="eyebrow">Browser platform demo</p>
+        <h1>Native video player</h1>
+        <p>Play a local MP4 with the browser’s built-in controls, without custom JavaScript or a video library.</p>
+        <nav class="page-nav" aria-label="Demo pages">
+          <a class="page-link" href="index.html">Back to JSON modules</a>
+        </nav>
+      </header>
+
+      <section class="panel" aria-labelledby="video-heading">
+        <div class="section-heading">
+          <h2 id="video-heading">Flower in bloom</h2>
+        </div>
+        <figure class="video-figure">
+          <video
+            class="demo-video"
+            controls
+            preload="metadata"
+            playsinline
+            width="960"
+            height="540"
+            poster="assets/video-poster.svg"
+            aria-labelledby="video-heading"
+            aria-describedby="video-description"
+          >
+            <source src="assets/flower.mp4" type="video/mp4" />
+            <track kind="captions" src="data/video-captions.vtt" srclang="en" label="English" default />
+            <p>Your browser does not support HTML video. <a href="assets/flower.mp4">Download the MP4</a> instead.</p>
+          </video>
+          <figcaption id="video-description" class="video-description">
+            A silent close-up of a red flower moving gently against a green background. Use the native controls to play, pause, seek, adjust volume, or enter fullscreen.
+          </figcaption>
+        </figure>
+      </section>
+    </main>
+  </body>
+</html>
